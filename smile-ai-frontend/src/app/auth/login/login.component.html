@@ -1,0 +1,44 @@
+<div class="sp-card w-full animate-fade-up p-6 sm:p-9">
+  <div class="mb-8">
+    <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-lavender text-white shadow-brand lg:hidden">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7.5 13.5s1.6 2.5 4.5 2.5 4.5-2.5 4.5-2.5" /><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none" /><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+    </span>
+    <h2 class="mt-5 text-2xl font-bold tracking-tight sm:text-[1.75rem] lg:mt-0">Welcome back</h2>
+    <p class="mt-1.5 text-sm text-muted">Sign in to continue to Smile Please.</p>
+  </div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5" novalidate>
+    <label class="block">
+      <span class="sp-label">Username or email</span>
+      <input type="text" formControlName="usernameOrEmail" autocomplete="username" placeholder="you@example.com" class="sp-input" />
+      @if (usernameOrEmail.invalid && usernameOrEmail.touched) {
+        <p class="sp-error">Enter a valid username or email.</p>
+      }
+    </label>
+
+    <label class="block">
+      <span class="sp-label">Password</span>
+      <input type="password" formControlName="password" autocomplete="current-password" placeholder="Enter your password" class="sp-input" />
+      @if (password.invalid && password.touched) {
+        <p class="sp-error">Password must be at least 6 characters.</p>
+      }
+    </label>
+
+    <button type="submit" [disabled]="loginForm.invalid || isSubmitting" class="btn-primary btn-lg w-full">
+      @if (isSubmitting) {
+        <svg class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+          <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z" />
+        </svg>
+      }
+      {{ isSubmitting ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+
+  <div class="mt-8 border-t border-line pt-6 text-center text-sm text-muted">
+    New here?
+    <a routerLink="/register" class="font-semibold text-brand-600 underline-offset-4 transition hover:text-brand-700 hover:underline">Create an account</a>
+  </div>
+</div>

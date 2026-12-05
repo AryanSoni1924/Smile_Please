@@ -1,0 +1,60 @@
+<main class="relative min-h-screen overflow-hidden bg-canvas px-4 py-8 text-ink sm:px-6">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_55%_at_10%_10%,rgba(168,181,245,0.30),transparent_70%),radial-gradient(40%_50%_at_95%_90%,rgba(154,220,203,0.28),transparent_70%),radial-gradient(35%_40%_at_85%_10%,rgba(255,191,169,0.20),transparent_70%)]"></div>
+
+  <div class="relative mx-auto grid min-h-[calc(100vh-4rem)] w-full max-w-5xl items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+    <!-- Brand panel (desktop) -->
+    <aside class="hidden lg:block">
+      <div class="flex items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-lavender text-white shadow-brand">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.5 13.5s1.6 2.5 4.5 2.5 4.5-2.5 4.5-2.5" /><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none" /><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="text-lg font-bold tracking-tight">Smile Please</span>
+      </div>
+
+      <h1 class="mt-10 text-[2.5rem] font-bold leading-[1.1] tracking-tight">
+        Understand your smile,<br>
+        <span class="bg-gradient-to-r from-brand-600 to-mint-ink bg-clip-text text-transparent">one photo at a time.</span>
+      </h1>
+      <p class="mt-4 max-w-md text-[15px] leading-relaxed text-muted">
+        AI-powered facial emotion analysis that measures how happy your expression looks and keeps a history of every result.
+      </p>
+
+      <ul class="mt-10 space-y-3">
+        <li class="flex items-center gap-3 rounded-2xl border border-white bg-white/70 p-3.5 shadow-card backdrop-blur">
+          <span class="sp-icon-tile tone-mid">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /></svg>
+          </span>
+          <div>
+            <p class="text-sm font-semibold">Upload or take a selfie</p>
+            <p class="text-xs text-muted">Analyze a photo or capture one with your camera</p>
+          </div>
+        </li>
+        <li class="flex items-center gap-3 rounded-2xl border border-white bg-white/70 p-3.5 shadow-card backdrop-blur">
+          <span class="sp-icon-tile tone-high">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8.5 14s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9.5 9.5h.01M14.5 9.5h.01" /></svg>
+          </span>
+          <div>
+            <p class="text-sm font-semibold">Smile score from 0 to 10</p>
+            <p class="text-xs text-muted">Based on the happiness detected in your expression</p>
+          </div>
+        </li>
+        <li class="flex items-center gap-3 rounded-2xl border border-white bg-white/70 p-3.5 shadow-card backdrop-blur">
+          <span class="sp-icon-tile tone-low">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 16l4-5 3 3 5-7" /></svg>
+          </span>
+          <div>
+            <p class="text-sm font-semibold">Track your progress</p>
+            <p class="text-xs text-muted">Every analysis is saved to your personal history</p>
+          </div>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Form -->
+    <section class="mx-auto w-full max-w-md">
+      <router-outlet></router-outlet>
+    </section>
+  </div>
+</main>

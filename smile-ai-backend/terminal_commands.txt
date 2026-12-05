@@ -1,0 +1,2 @@
+o venv\Scripts\activate
+o cd backend then python manage.py runserver

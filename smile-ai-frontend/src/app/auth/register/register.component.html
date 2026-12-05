@@ -1,0 +1,65 @@
+<div class="sp-card w-full animate-fade-up p-6 sm:p-9">
+  <div class="mb-7">
+    <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-mint to-lavender text-white shadow-card lg:hidden">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7.5 13.5s1.6 2.5 4.5 2.5 4.5-2.5 4.5-2.5" /><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none" /><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+    </span>
+    <h2 class="mt-5 text-2xl font-bold tracking-tight sm:text-[1.75rem] lg:mt-0">Create your account</h2>
+    <p class="mt-1.5 text-sm text-muted">Start tracking your brightest smile moments.</p>
+  </div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-4" novalidate>
+    <label class="block">
+      <span class="sp-label">Username</span>
+      <input type="text" formControlName="username" autocomplete="username" placeholder="Your name" class="sp-input" />
+      @if (username.invalid && username.touched) {
+        <p class="sp-error">Username must be at least 3 characters.</p>
+      }
+    </label>
+
+    <label class="block">
+      <span class="sp-label">Email</span>
+      <input type="email" formControlName="email" autocomplete="email" placeholder="you@example.com" class="sp-input" />
+      @if (email.invalid && email.touched) {
+        <p class="sp-error">Enter a valid email address.</p>
+      }
+    </label>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class="block">
+        <span class="sp-label">Password</span>
+        <input type="password" formControlName="password" autocomplete="new-password" placeholder="Min. 6 characters" class="sp-input" />
+        @if (password.invalid && password.touched) {
+          <p class="sp-error">Password must be at least 6 characters.</p>
+        }
+      </label>
+
+      <label class="block">
+        <span class="sp-label">Confirm password</span>
+        <input type="password" formControlName="confirmPassword" autocomplete="new-password" placeholder="Repeat password" class="sp-input" [class.!border-rose-300]="passwordsDoNotMatch" />
+        @if (confirmPassword.invalid && confirmPassword.touched) {
+          <p class="sp-error">Confirm your password.</p>
+        }
+        @if (passwordsDoNotMatch) {
+          <p class="sp-error">Passwords must match.</p>
+        }
+      </label>
+    </div>
+
+    <button type="submit" [disabled]="registerForm.invalid || isSubmitting" class="btn-primary btn-lg !mt-6 w-full">
+      @if (isSubmitting) {
+        <svg class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+          <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z" />
+        </svg>
+      }
+      {{ isSubmitting ? 'Creating account...' : 'Register' }}
+    </button>
+  </form>
+
+  <div class="mt-8 border-t border-line pt-6 text-center text-sm text-muted">
+    Already have an account?
+    <a routerLink="/login" class="font-semibold text-brand-600 underline-offset-4 transition hover:text-brand-700 hover:underline">Login</a>
+  </div>
+</div>

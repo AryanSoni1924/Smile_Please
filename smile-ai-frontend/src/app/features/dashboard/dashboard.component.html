@@ -1,0 +1,264 @@
+<section class="space-y-6 lg:space-y-8">
+  <!-- Welcome -->
+  <div class="relative overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-card sm:p-8">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_120%_at_100%_0%,rgba(168,181,245,0.28),transparent_65%),radial-gradient(40%_90%_at_80%_100%,rgba(154,220,203,0.22),transparent_70%)]"></div>
+    <div class="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="sp-eyebrow">Dashboard</p>
+        <h1 class="mt-1.5 text-2xl font-bold tracking-tight sm:text-[1.75rem]">Welcome back</h1>
+        <p class="mt-1.5 max-w-md text-sm leading-relaxed text-muted">Here's an overview of your smile analyses.</p>
+      </div>
+      <a routerLink="/upload" class="btn-primary btn-lg w-full sm:w-auto">
+        <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14m-7-7h14" />
+        </svg>
+        New analysis
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <article class="sp-card p-4 transition hover:shadow-card-hover sm:p-5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[13px] font-medium text-muted">Total analyses</span>
+        <span class="sp-icon-tile h-9 w-9 tone-mid">
+          <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-3 text-[1.75rem] font-bold leading-none tracking-tight">{{ total }}</p>
+      <p class="mt-1.5 text-xs text-muted">photos analyzed</p>
+    </article>
+
+    <article class="sp-card p-4 transition hover:shadow-card-hover sm:p-5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[13px] font-medium text-muted">Average score</span>
+        <span class="sp-icon-tile h-9 w-9 bg-brand-100 text-brand-700">
+          <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-3 text-[1.75rem] font-bold leading-none tracking-tight">
+        {{ averageScore !== null ? (averageScore | number:'1.1-1') : '—' }}<span *ngIf="averageScore !== null" class="ml-1 text-sm font-semibold text-muted">/ 10</span>
+      </p>
+      <p class="mt-1.5 text-xs text-muted">across all analyses</p>
+    </article>
+
+    <article class="sp-card p-4 transition hover:shadow-card-hover sm:p-5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[13px] font-medium text-muted">Best score</span>
+        <span class="sp-icon-tile h-9 w-9 tone-high">
+          <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11.48 3.5l2.2 4.46 4.92.72-3.56 3.47.84 4.9-4.4-2.31-4.4 2.31.84-4.9L4.4 8.68l4.92-.72 2.16-4.46Z" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-3 text-[1.75rem] font-bold leading-none tracking-tight">
+        {{ bestScore !== null ? bestScore : '—' }}<span *ngIf="bestScore !== null" class="ml-1 text-sm font-semibold text-muted">/ 10</span>
+      </p>
+      <p class="mt-1.5 text-xs text-muted">your brightest smile</p>
+    </article>
+
+    <article class="sp-card p-4 transition hover:shadow-card-hover sm:p-5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[13px] font-medium text-muted">Latest score</span>
+        <span class="sp-icon-tile h-9 w-9 tone-low">
+          <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 8v4l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+        </span>
+      </div>
+      <p class="mt-3 text-[1.75rem] font-bold leading-none tracking-tight">
+        {{ latestScore !== null ? latestScore : '—' }}<span *ngIf="latestScore !== null" class="ml-1 text-sm font-semibold text-muted">/ 10</span>
+      </p>
+      <p class="mt-1.5 text-xs text-muted">most recent analysis</p>
+    </article>
+  </div>
+
+  <!-- Trend + latest -->
+  <div *ngIf="!loading && total > 0" class="grid gap-6 lg:grid-cols-3">
+    <!-- Score trend -->
+    <div class="sp-card lg:col-span-2">
+      <div class="sp-card-header">
+        <div>
+          <h2 class="sp-title">Smile score trend</h2>
+          <p class="mt-0.5 text-xs text-muted">Your last {{ trendPoints.length }} {{ trendPoints.length === 1 ? 'analysis' : 'analyses' }}</p>
+        </div>
+        <span class="sp-chip bg-brand-50 text-brand-700">
+          <span class="h-2 w-2 rounded-full bg-brand-500"></span>
+          Score / 10
+        </span>
+      </div>
+
+      <div class="px-3 pb-5 pt-4 sm:px-5">
+        <div class="flex gap-2">
+          <!-- y-axis (aligned to gridlines at 7%, 50%, 93%) -->
+          <div class="relative w-6 shrink-0 text-right text-[11px] font-medium text-slate-500" aria-hidden="true">
+            <span class="absolute right-0 top-[7%] -translate-y-1/2">10</span>
+            <span class="absolute right-0 top-1/2 -translate-y-1/2">5</span>
+            <span class="absolute right-0 top-[93%] -translate-y-1/2">0</span>
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <svg [attr.viewBox]="'0 0 ' + chartWidth + ' ' + chartHeight" class="block h-auto w-full overflow-visible" role="img" aria-label="Smile score trend chart">
+              <defs>
+                <linearGradient id="spTrendFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8C83D9" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#8C83D9" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="spTrendStroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#A8B5F5" />
+                  <stop offset="100%" stop-color="#6D63C4" />
+                </linearGradient>
+              </defs>
+
+              <line x1="0" [attr.x2]="chartWidth" y1="14" y2="14" stroke="#E8EAF2" stroke-dasharray="4 6" />
+              <line x1="0" [attr.x2]="chartWidth" [attr.y1]="chartHeight / 2" [attr.y2]="chartHeight / 2" stroke="#E8EAF2" stroke-dasharray="4 6" />
+              <line x1="0" [attr.x2]="chartWidth" [attr.y1]="chartHeight - 14" [attr.y2]="chartHeight - 14" stroke="#E8EAF2" />
+
+              <path *ngIf="trendArea" [attr.d]="trendArea" fill="url(#spTrendFill)" />
+              <path *ngIf="trendLine" [attr.d]="trendLine" fill="none" stroke="url(#spTrendStroke)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+              <g *ngFor="let p of trendPoints; let last = last">
+                <circle [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="last ? 7 : 5" fill="#FFFFFF" [attr.stroke]="last ? '#6D63C4' : '#8C83D9'" stroke-width="3">
+                  <title>Score {{ p.item.score }} · {{ p.item.created_at | date:'medium' }}</title>
+                </circle>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="ml-8">
+            <!-- x-axis labels -->
+            <div class="relative mt-2 h-4 text-[11px] font-medium text-slate-500" aria-hidden="true">
+              <ng-container *ngFor="let p of trendPoints; let i = index; let first = first; let last = last">
+                <span *ngIf="showTrendLabel(i)"
+                      class="absolute whitespace-nowrap"
+                      [style.left.%]="(p.x / chartWidth) * 100"
+                      [ngClass]="trendPoints.length === 1 ? '-translate-x-1/2' : last ? '-translate-x-full' : first ? '' : '-translate-x-1/2'">
+                  {{ p.item.created_at | date:trendLabelFormat }}
+                </span>
+              </ng-container>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Latest analysis -->
+    <div *ngIf="latest as item" class="sp-card flex flex-col overflow-hidden">
+      <div class="sp-card-header">
+        <h2 class="sp-title">Latest analysis</h2>
+        <span class="text-xs font-medium text-muted">{{ item.created_at | date:'mediumDate' }}</span>
+      </div>
+      <div class="flex flex-1 flex-col gap-5 p-5 sm:p-6">
+        <div class="flex items-center gap-4">
+          <img [src]="imageUrl(item.image)" [alt]="'Analysis ' + item.id"
+               class="h-20 w-20 shrink-0 rounded-2xl border border-line object-cover shadow-card">
+          <div class="min-w-0">
+            <p class="text-3xl font-bold leading-none tracking-tight">{{ item.score }}<span class="ml-1 text-sm font-semibold text-muted">/ 10</span></p>
+            <span class="sp-chip mt-2.5" [ngClass]="'tone-' + tone(item.score)">{{ toneLabel(item.score) }}</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-[13px]">
+            <span class="font-medium text-muted">Happiness detected</span>
+            <span class="font-semibold text-ink">{{ item.happy_percentage }}%</span>
+          </div>
+          <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-canvas ring-1 ring-inset ring-line">
+            <div class="h-full rounded-full bg-gradient-to-r from-mint to-[#6FC3AE] transition-all duration-700" [style.width.%]="item.happy_percentage"></div>
+          </div>
+        </div>
+
+        <a routerLink="/upload" class="btn-secondary mt-auto w-full">Analyze another photo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent analyses -->
+  <div class="sp-card overflow-hidden">
+    <div class="sp-card-header">
+      <h2 class="sp-title">Recent analyses</h2>
+      <span *ngIf="!loading && total > 0" class="sp-chip bg-canvas text-muted ring-1 ring-inset ring-line">{{ total }} total</span>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="space-y-3 px-5 py-6 sm:px-6" aria-live="polite">
+      <span class="sr-only">Loading…</span>
+      <div *ngFor="let s of [1, 2, 3]" class="flex animate-pulse items-center gap-4">
+        <div class="h-11 w-11 rounded-xl bg-canvas"></div>
+        <div class="flex-1 space-y-2">
+          <div class="h-3 w-1/3 rounded-full bg-canvas"></div>
+          <div class="h-3 w-1/5 rounded-full bg-canvas"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty -->
+    <div *ngIf="!loading && total === 0" class="flex flex-col items-center px-5 py-14 text-center sm:py-16">
+      <span class="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-50 to-mint-soft text-brand-600 ring-1 ring-inset ring-line">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" /><path d="M8.5 14s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9.5 9.5h.01M14.5 9.5h.01" />
+        </svg>
+      </span>
+      <p class="mt-4 text-[15px] font-semibold">No analyses yet</p>
+      <p class="mt-1 max-w-xs text-sm text-muted">Upload your first image to start tracking your smile.</p>
+      <a routerLink="/upload" class="btn-primary mt-5">Start your first analysis</a>
+    </div>
+
+    <ng-container *ngIf="!loading && total > 0">
+      <!-- Desktop table -->
+      <div class="hidden sm:block">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-line bg-canvas/60">
+              <th class="px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Image</th>
+              <th class="px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Score</th>
+              <th class="px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Happy %</th>
+              <th class="px-6 py-3 text-right text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Date</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            <tr *ngFor="let item of analyses" class="transition hover:bg-brand-50/50">
+              <td class="px-6 py-3">
+                <img [src]="imageUrl(item.image)" [alt]="'Analysis ' + item.id"
+                     class="h-11 w-11 rounded-xl border border-line object-cover">
+              </td>
+              <td class="px-6 py-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-[15px] font-bold">{{ item.score }}</span>
+                  <span class="sp-chip py-0.5" [ngClass]="'tone-' + tone(item.score)">{{ toneLabel(item.score) }}</span>
+                </div>
+              </td>
+              <td class="px-6 py-3">
+                <div class="flex items-center gap-3">
+                  <div class="h-1.5 w-24 overflow-hidden rounded-full bg-canvas ring-1 ring-inset ring-line lg:w-32">
+                    <div class="h-full rounded-full bg-mint" [style.width.%]="item.happy_percentage"></div>
+                  </div>
+                  <span class="font-semibold tabular-nums text-mint-ink">{{ item.happy_percentage }}%</span>
+                </div>
+              </td>
+              <td class="px-6 py-3 text-right text-muted">{{ item.created_at | date:'mediumDate' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile cards -->
+      <ul class="divide-y divide-line sm:hidden">
+        <li *ngFor="let item of analyses" class="flex items-center gap-3 px-4 py-3.5">
+          <img [src]="imageUrl(item.image)" [alt]="'Analysis ' + item.id"
+               class="h-12 w-12 shrink-0 rounded-xl border border-line object-cover">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold">Score {{ item.score }} <span class="font-medium text-muted">/ 10</span></p>
+            <p class="mt-0.5 text-xs text-muted">{{ item.created_at | date:'mediumDate' }}</p>
+          </div>
+          <span class="sp-chip" [ngClass]="'tone-' + tone(item.score)">{{ item.happy_percentage }}%</span>
+        </li>
+      </ul>
+    </ng-container>
+  </div>
+</section>

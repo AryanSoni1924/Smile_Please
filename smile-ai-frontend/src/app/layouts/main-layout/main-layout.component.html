@@ -1,0 +1,53 @@
+<div class="relative min-h-screen overflow-x-hidden bg-canvas text-ink">
+  <!-- Soft ambient wash -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[420px] bg-[radial-gradient(60%_80%_at_15%_0%,rgba(168,181,245,0.22),transparent_70%),radial-gradient(50%_70%_at_90%_0%,rgba(154,220,203,0.18),transparent_70%)]"></div>
+
+  <header class="sticky top-0 z-30 border-b border-line/80 bg-white/80 backdrop-blur-md">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <a routerLink="/dashboard" class="flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:ring-4 focus-visible:ring-brand-200">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-lavender text-white shadow-brand">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.5 13.5s1.6 2.5 4.5 2.5 4.5-2.5 4.5-2.5" /><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none" /><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="hidden flex-col leading-tight sm:flex">
+          <span class="text-[15px] font-bold tracking-tight text-ink">Smile Please</span>
+          <span class="text-[11px] font-medium text-muted">AI smile analysis</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-1 rounded-2xl border border-line bg-canvas/80 p-1">
+        <a routerLink="/dashboard" routerLinkActive="!bg-white !text-ink shadow-card"
+           class="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm font-semibold text-muted transition hover:text-ink focus-visible:ring-4 focus-visible:ring-brand-200 sm:px-4">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+            <rect x="3.5" y="13.5" width="7" height="7" rx="2" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+          </svg>
+          Dashboard
+        </a>
+        <a routerLink="/upload" routerLinkActive="!bg-white !text-ink shadow-card"
+           class="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm font-semibold text-muted transition hover:text-ink focus-visible:ring-4 focus-visible:ring-brand-200 sm:px-4">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" />
+            <path d="M9 14s1 1.5 3 1.5 3-1.5 3-1.5M9.5 10h.01M14.5 10h.01" />
+          </svg>
+          Analyze
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" (click)="logout()" class="btn-ghost h-10 px-2.5 sm:px-3" aria-label="Log out">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" />
+          </svg>
+          <span class="hidden sm:inline">Logout</span>
+        </button>
+        <span class="hidden h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-brand-100 to-mint-soft text-sm font-bold text-brand-700 ring-2 ring-white sm:grid">U</span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+    <router-outlet></router-outlet>
+  </main>
+</div>
